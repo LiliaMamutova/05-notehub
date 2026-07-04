@@ -1,11 +1,16 @@
 import axios, {type AxiosInstance} from "axios";
-import type {CreateNotesParams, FetchNotesParams, Note} from "../types/note.ts";
+import type {CreateNotesParams, Note} from "../types/note.ts";
 
 const PER_PAGE = 10;
 
 export interface NoteServiceResponse {
     notes: Note[];
     totalPages: number;
+}
+
+export interface FetchNotesParams {
+    search: string;
+    page: number;
 }
 
 const api: AxiosInstance = axios.create({

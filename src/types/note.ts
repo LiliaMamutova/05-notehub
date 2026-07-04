@@ -7,12 +7,6 @@ export interface Note {
     tag: string
 }
 
-
-export interface FetchNotesParams {
-    search: string;
-    page: number;
-}
-
 export interface CreateNotesParams {
     title: string;
     content: string;
