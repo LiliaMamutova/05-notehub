@@ -1,5 +1,5 @@
 import axios, {type AxiosInstance} from "axios";
-import type {CreateNotesParams, Note} from "../types/note.ts";
+import type {CreateNotesProps, Note} from "../types/note.ts";
 
 const PER_PAGE = 10;
 
@@ -8,7 +8,7 @@ export interface NoteServiceResponse {
     totalPages: number;
 }
 
-export interface FetchNotesParams {
+export interface FetchNotesProps {
     search: string;
     page: number;
 }
@@ -20,7 +20,7 @@ const api: AxiosInstance = axios.create({
     }
 })
 
-export const fetchNotes = async ({search, page}: FetchNotesParams): Promise<NoteServiceResponse> => {
+export const fetchNotes = async ({search, page}: FetchNotesProps): Promise<NoteServiceResponse> => {
     const { data } = await api.get<NoteServiceResponse>("/notes", {
         params: {
             search,
@@ -31,7 +31,7 @@ export const fetchNotes = async ({search, page}: FetchNotesParams): Promise<Note
     return data;
 }
 
-export const createNote = async (noteData: CreateNotesParams): Promise<Note> => {
+export const createNote = async (noteData: CreateNotesProps): Promise<Note> => {
     const { data } = await api.post<Note>("/notes", noteData);
     return data;
 }
